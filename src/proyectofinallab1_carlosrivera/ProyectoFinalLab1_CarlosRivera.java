@@ -27,7 +27,15 @@ public class ProyectoFinalLab1_CarlosRivera {
         menuPrincipal();
     }
     public static void generarMapa(){
-        
+        for(int i =0; i < Filas;i++){
+            for(int j =0;j < Columnas;j++){
+                if(random.nextInt(100)<40){
+                    mapa[i][j] = Tierra;
+                }else{
+                    mapa[i][j] =Vacio;
+                }
+            }
+        }
     }
     public static void menuPrincipal(){
         mostrarMenu();
@@ -66,9 +74,9 @@ public class ProyectoFinalLab1_CarlosRivera {
         }
         System.out.println();
         for(int j = 0;j < Filas;j++){
-            System.out.println(j +" ");
+            System.out.print(j +" ");
             for(int i =0;i < Columnas;i++){
-                System.out.println(mapa[i][j] + " ");
+                System.out.print("["+mapa[i][j]+"]" + " ");
             }
             System.out.println();
         }
@@ -92,7 +100,7 @@ public class ProyectoFinalLab1_CarlosRivera {
         }
         limpiarVisitados();
         int cantidad = contarRegion(fila,columna,caracter);
-        pintarRegion(fila,columna,caracter);
+       // pintarRegion(fila,columna,caracter);
         System.out.println("Region pintada.");
         System.out.println("Cantidad de celdas: " + cantidad);
     }
@@ -108,7 +116,30 @@ public class ProyectoFinalLab1_CarlosRivera {
         return (fila >= 0 && fila < Filas && columna >=0 && columna < Columnas);
     }
     public static void limpiarVisitados(){
+        for(int i =0;i < Filas;i++){
+            for(int j =0;j < Columnas;j++){
+                visitado[i][j] = false;
+            }
+        }
         
+    }
+    public static int contarRegion(int fila, int columna,char caracter){
+        if(!coordenadaValida(fila,columna)){
+            return 0;
+        }
+        if(visitado[fila][columna]){
+            return 0;
+        }
+        if(mapa[fila][columna] != caracter){
+            return 0;
+        }
+        visitado[fila][columna] = true;
+        int cantidad = 1;
+        cantidad += contarRegion(fila- 1, columna,caracter);
+        cantidad += contarRegion(fila + 1,columna,caracter);
+        cantidad += contarRegion(fila,columna-1,caracter);
+        cantidad += contarRegion(fila,columna+1,caracter);
+        return cantidad;
     }
 }
 
