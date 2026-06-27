@@ -68,13 +68,13 @@ public class ProyectoFinalLab1_CarlosRivera {
         
     }
     public static void mostrarMapa(){
-        System.out.print(" ");
+        System.out.print("   ");
         for(int i = 0;i < Columnas;i++){
-            System.out.println("");
+            System.out.print(i+ "   ");
         }
         System.out.println();
         for(int j = 0;j < Filas;j++){
-            System.out.print(j +" ");
+            System.out.print(j + " ");
             for(int i =0;i < Columnas;i++){
                 System.out.print("["+mapa[i][j]+"]" + " ");
             }
@@ -140,6 +140,19 @@ public class ProyectoFinalLab1_CarlosRivera {
         cantidad += contarRegion(fila,columna-1,caracter);
         cantidad += contarRegion(fila,columna+1,caracter);
         return cantidad;
+    }
+    public static void pintarRegion(int fila ,int columna,char caracter){
+        if(!coordenadaValida(fila,columna)){
+            return;
+        }
+        if(mapa[fila][columna]!=caracter){
+            return;
+        }
+        mapa[fila][columna] = Pintado;
+        pintarRegion(fila-1,columna,caracter);
+        pintarRegion(fila+1,columna,caracter);
+        pintarRegion(fila,columna-1,caracter);
+        pintarRegion(fila,columna+1,caracter);
     }
 }
 
