@@ -78,7 +78,7 @@ public class ProyectoFinalLab1_CarlosRivera {
             System.out.print(i + "   ");
         }
         System.out.println();
-        for (int i = 0; i< FILAS; i++) {
+        for (int i = 0; i < FILAS; i++) {
             System.out.print(i + " ");
             for (int j = 0; j < COLUMNAS; j++) {
                 System.out.print("[" + mapa[i][j] + "]" + " ");
@@ -106,7 +106,7 @@ public class ProyectoFinalLab1_CarlosRivera {
         }
         limpiarVisitados();
         int cantidad = contarRegion(fila, columna, caracter);
-        pintarRegion(fila,columna,caracter);
+        pintarRegion(fila, columna, caracter);
         System.out.println("Region pintada.");
         System.out.println("Cantidad de celdas: " + cantidad);
         mostrarMapa();
