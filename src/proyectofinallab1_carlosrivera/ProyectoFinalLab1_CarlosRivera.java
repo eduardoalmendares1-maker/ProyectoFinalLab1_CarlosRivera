@@ -4,15 +4,24 @@
  */
 package proyectofinallab1_carlosrivera;
 
+import java.util.Random;
+import java.util.Scanner;
+
 /**
  *
  * @author LENOVO
  */
 public class ProyectoFinalLab1_CarlosRivera {
-
-    /**
-     * @param args the command line arguments
-     */
+    static Scanner e = new Scanner(System.in);
+    static Random random = new Random();
+    static final int Filas = 10;
+    static final int Columnas = 10;
+    static final char Tierra ='X';
+    static final char Vacio = ' ';
+    static final char Pintado ='#';
+    static char[][] mapa = new char[Filas][Columnas];
+    static boolean[][] visitado = new boolean[Filas][Columnas];
+    
     public static void main(String[] args) {
         generarMapa();
         menuPrincipal();
@@ -21,8 +30,8 @@ public class ProyectoFinalLab1_CarlosRivera {
         
     }
     public static void menuPrincipal(){
-        mostarMenu();
-        int opcion = tecla.nextInt();
+        mostrarMenu();
+        int opcion = e.nextInt();
         switch(opcion){
             case 1:
                 mostrarMapa();
@@ -52,9 +61,53 @@ public class ProyectoFinalLab1_CarlosRivera {
     }
     public static void mostrarMapa(){
         System.out.print(" ");
-        
+        for(int i = 0;i < Columnas;i++){
+            System.out.println("");
+        }
+        System.out.println();
+        for(int j = 0;j < Filas;j++){
+            System.out.println(j +" ");
+            for(int i =0;i < Columnas;i++){
+                System.out.println(mapa[i][j] + " ");
+            }
+            System.out.println();
+        }
     }
     public static void opcionPintarR(){
+        int[] coordenadas = solicitarCoordenada();
+        int fila = coordenadas[0];
+        int columna = coordenadas[1];
+        if(!coordenadaValida(fila,columna)){
+            System.out.println("Coordenadas fuera del mapa.");
+            return;
+        }
+        char caracter = mapa[fila][columna];
+        if(caracter == Vacio){
+            System.out.println("No hay region para pintar:");
+            return;
+        }
+        if(caracter == Pintado){
+            System.out.println("La region ya fue pintada.");
+            return;
+        }
+        limpiarVisitados();
+        int cantidad = contarRegion(fila,columna,caracter);
+        pintarRegion(fila,columna,caracter);
+        System.out.println("Region pintada.");
+        System.out.println("Cantidad de celdas: " + cantidad);
+    }
+    public static int [] solicitarCoordenada(){
+        int[] coordenadas = new int[2];
+        System.out.print("Ingrese la fila: ");
+        coordenadas[0] = e.nextInt();
+        System.out.print("Ingrese la columna: ");
+        coordenadas[1] = e.nextInt();
+        return coordenadas;
+    }
+    public static boolean coordenadaValida(int fila , int columna){
+        return (fila >= 0 && fila < Filas && columna >=0 && columna < Columnas);
+    }
+    public static void limpiarVisitados(){
         
     }
 }
